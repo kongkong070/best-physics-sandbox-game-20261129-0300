@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Yard — Physics Sandbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">▣</span>
+      <div>
+        <h1>GRAVITY YARD</h1>
+        <p class="tagline">Build it. Break it. Flip gravity.</p>
+      </div>
+    </div>
+    <div id="stats">
+      <span id="stat-bodies" title="Bodies in the yard">Bodies 0</span>
+      <span id="stat-score" title="Gold crates landed in the green zone">★ Score 0</span>
+      <span id="stat-gravity" title="Gravity direction">↓ Gravity</span>
+      <span id="stat-fps" title="Frames per second">60 fps</span>
+    </div>
+  </header>
+
+  <div id="toolbar" role="toolbar" aria-label="Sandbox tools">
+    <div class="tool-group" data-label="Spawn">
+      <button class="tool active" data-tool="ball" title="Spawn a bouncy ball (B)">● Ball</button>
+      <button class="tool" data-tool="box" title="Spawn a wooden crate (X)">▣ Crate</button>
+      <button class="tool" data-tool="plank" title="Spawn a wooden plank (P)">▬ Plank</button>
+      <button class="tool" data-tool="wheel" title="Spawn a heavy steel wheel (W)">◉ Wheel</button>
+      <button class="tool" data-tool="glass" title="Spawn a fragile glass pane (G)">▢ Glass</button>
+    </div>
+    <div class="tool-group" data-label="Interact">
+      <button class="tool" data-tool="grab" title="Drag bodies around (V)">✥ Grab</button>
+      <button class="tool" data-tool="bomb" title="Detonate an explosion (E)">✹ Bomb</button>
+      <button class="tool" data-tool="erase" title="Remove a body (Del)">⌫ Erase</button>
+    </div>
+    <div class="tool-group" data-label="Presets">
+      <button class="preset" data-preset="tower" title="Build a tall tower">♜ Tower</button>
+      <button class="preset" data-preset="bridge" title="Build a plank bridge">⌒ Bridge</button>
+      <button class="preset" data-preset="domino" title="Line up a domino run">▮ Dominoes</button>
+      <button class="preset" data-preset="pyramid" title="Stack a crate pyramid">△ Pyramid</button>
+    </div>
+    <div class="tool-group" data-label="World">
+      <button id="btn-gravity" title="Flip gravity upside down (Space)">⇅ Flip gravity</button>
+      <button id="btn-shake" title="Shake the yard">≋ Shake</button>
+      <button id="btn-clear" title="Clear all bodies (C)">✕ Clear</button>
+    </div>
+    <div class="tool-group challenge" data-label="Challenge">
+      <span id="challenge-text">Knock the <b>gold crates</b> into the green zone!</span>
+      <button id="btn-challenge" title="Spawn the challenge: a gold tower">▶ Challenge</button>
+    </div>
+  </div>
+
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="toast"></div>
+    <div id="hint">Click to spawn · drag with Grab · <b>Space</b> flips gravity · <b>1–7</b> switch tools</div>
+  </div>
+
+  <footer id="bottombar">
+    <span>Gravity Yard — an original physics sandbox. No libraries, no network, just gravity.</span>
+    <span id="stat-result">Build something, then break it.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
